@@ -1,0 +1,19 @@
+services:
+  web:
+    build:
+      context: ../qhub-mvp-api
+    ports:
+      - "8888:80"
+    volumes:
+      - ../qhub-mvp-api:/qhub-mvp-api
+    depends_on:
+      - mongodb
+    env_file:
+      - .env
+
+  mongodb:
+    image: mongo:latest
+    env_file:
+      - .env
+    ports:
+      - 27017:27017
